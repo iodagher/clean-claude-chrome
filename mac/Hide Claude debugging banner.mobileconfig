@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadDisplayName</key>
+  <string>Chrome: hide Claude's debugging banner</string>
+  <key>PayloadDescription</key>
+  <string>Tells Google Chrome to install the Claude extension by policy. Chrome does not show its "Claude started debugging this browser" banner for extensions installed this way. It changes nothing else. Remove this profile to undo.</string>
+  <key>PayloadIdentifier</key>
+  <string>com.github.iodagher.clean-claude-chrome</string>
+  <key>PayloadScope</key>
+  <string>System</string>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>20389DDC-AAF0-4D1A-B4A5-B910735BDB44</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadDisplayName</key>
+      <string>Google Chrome</string>
+      <key>PayloadIdentifier</key>
+      <string>com.github.iodagher.clean-claude-chrome.chrome</string>
+      <key>PayloadType</key>
+      <string>com.apple.ManagedClient.preferences</string>
+      <key>PayloadUUID</key>
+      <string>2C1378FC-4438-4A3E-86B7-3B776BDD2CC3</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>PayloadContent</key>
+      <dict>
+        <key>com.google.Chrome</key>
+        <dict>
+          <key>Forced</key>
+          <array>
+            <dict>
+              <key>mcx_preference_settings</key>
+              <dict>
+                <key>ExtensionInstallForcelist</key>
+                <array>
+                  <string>fcoeoabgfenejglbffodgkkbkcdhcgfn;https://clients2.google.com/service/update2/crx</string>
+                </array>
+              </dict>
+            </dict>
+          </array>
+        </dict>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>

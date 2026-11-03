@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude's window</title>
+<link rel="icon" href="icons/icon-32.png">
+<style>
+  :root {
+    --bg: #faf9f5;
+    --text: #1f1e1d;
+    --muted: #6b6a66;
+    --rule: #e6e3da;
+    --accent: #c96442;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1f1e1d;
+      --text: #f0eee6;
+      --muted: #a8a69e;
+      --rule: #3a3936;
+      --accent: #e08a6a;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  }
+  main { max-width: 620px; margin: 0 auto; padding: 56px 16px; }
+  h1 { font-size: 26px; margin: 0 0 12px; }
+  h1 span { color: var(--accent); }
+  p, li { color: var(--text); }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 36px 0 8px; }
+  #log { list-style: none; padding: 0; margin: 0; font-size: 14px; color: var(--muted); }
+  #log li { padding: 6px 0; border-top: 1px solid var(--rule); color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1><span>Claude's</span> window</h1>
+  <p>When Claude Code uses Chrome, its tabs are moved here, so they stay out of the windows you are working in. This window starts minimized, and you can leave it alone.</p>
+  <ul>
+    <li>To watch Claude work, click the <strong>Claude Side Window</strong> button in the toolbar, or click this window in the Dock. Click the button again to minimize it.</li>
+    <li>Closing this window is fine. Claude's tabs close with it, and the next time Claude uses Chrome a new minimized window opens.</li>
+  </ul>
+  <h2>Moved this browser session</h2>
+  <ul id="log"><li>Nothing yet.</li></ul>
+</main>
+<script src="window.js"></script>
+</body>
+</html>

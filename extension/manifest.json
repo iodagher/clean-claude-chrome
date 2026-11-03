@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Side Window",
+  "version": "1.1.0",
+  "description": "Keeps the tabs Claude opens in their own minimized window, so they never land in the windows you are working in.",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Show or hide Claude's window",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
