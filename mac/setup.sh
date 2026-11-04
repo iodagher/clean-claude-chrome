@@ -28,6 +28,17 @@ def load(path):
     except Exception:
         return {}
 
+def pref(prefs, *keys):
+    # A profile signed in to a Google account keeps synced settings under
+    # "account_values" (Chrome 156); otherwise they sit at the top level.
+    for root in (prefs.get("account_values", {}), prefs):
+        node = root
+        for key in keys:
+            node = node.get(key) if isinstance(node, dict) else None
+        if node is not None:
+            return node
+    return None
+
 profiles = [d for d in sorted(os.listdir(chrome_data))
             if d == "Default" or d.startswith("Profile ")] if os.path.isdir(chrome_data) else []
 if not profiles:
@@ -47,8 +58,8 @@ for name in profiles:
         print(f"\n{label}: the Claude extension is not installed in this profile; skipping.")
         continue
 
-    groups_ok = (prefs.get("bookmark_bar", {}).get("show_tab_groups") is False
-                 and prefs.get("auto_pin_new_tab_groups") is False)
+    groups_ok = (pref(prefs, "bookmark_bar", "show_tab_groups") is False
+                 and pref(prefs, "auto_pin_new_tab_groups") is False)
     window_ok = any(os.path.realpath(s.get("path", "")) == os.path.realpath(extension_dir)
                     and s.get("location") == 4 and not s.get("disable_reasons")
                     for s in settings.values())

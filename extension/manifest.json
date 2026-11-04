@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Claude Side Window",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Keeps the tabs Claude opens in their own minimized window, so they never land in the windows you are working in.",
   "permissions": [
     "tabs",

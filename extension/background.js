@@ -8,7 +8,9 @@
 // live somewhere else.
 
 const HOME_URL = chrome.runtime.getURL("window.html");
-const BLANK_URL = /^(chrome:\/\/newtab\/?|about:blank)?$/;
+// Claude's groups start on chrome://newtab/. The ChatGPT extension (which
+// Codex drives) starts its agent groups on about:blank; those stay put.
+const BLANK_URL = /^(chrome:\/\/newtab\/?)?$/;
 const LOG_LIMIT = 20;
 
 // ---- Claude's window ------------------------------------------------------
@@ -55,10 +57,13 @@ async function windowState(id) {
   return (await chrome.windows.get(id).catch(() => null))?.state ?? "gone";
 }
 
-// Minimizes Claude's window unless you are looking at it right now.
+// Minimizes Claude's window unless you are looking at it right now. On
+// macOS 26 Chrome can report the window as minimized while it is still on
+// screen, so this asks again rather than trusting the reported state. Asking
+// again does nothing when the window really is minimized.
 async function keepMinimized(id) {
   const win = await chrome.windows.get(id).catch(() => null);
-  if (!win || win.state === "minimized" || win.focused) return;
+  if (!win || win.focused) return;
   await chrome.windows.update(id, { state: "minimized" });
 }
 
@@ -82,6 +87,9 @@ function ensureClaudeWindow() {
     await chrome.storage.local.set({ claudeWindowId: win.id });
     await chrome.storage.session.set({ createdState: win.state });
     if (win.tabs?.[0]?.id != null) await chrome.tabs.update(win.tabs[0].id, { pinned: true }).catch(() => {});
+    // A new window can finish opening on screen after the first minimize;
+    // minimize it again once it has settled.
+    for (const ms of [1500, 5000]) setTimeout(() => keepMinimized(win.id).catch(() => {}), ms);
     return win.id;
   })().finally(() => {
     creating = null;

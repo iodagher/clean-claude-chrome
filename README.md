@@ -38,6 +38,7 @@ Chrome still saves the groups in its Tab groups menu; they just no longer appear
 `extension/` is a small Chrome extension, **Claude Side Window**. When Claude starts a session, the Claude extension creates a tab group holding one blank, background tab. Claude Side Window spots that group the moment it is created and moves it into a separate Chrome window that belongs to Claude. That window is created already minimized, so it never appears on your screen or takes focus. Any further tabs Claude opens in that session go there too. When Claude closes its last tab, the window closes itself a few seconds later, so nothing lingers in your Dock.
 
 - Tab groups you make yourself are never touched: they start from a tab you are using, not from a blank background tab.
+- The ChatGPT extension's agent tabs (which Codex uses) are left alone too. They start on `about:blank`, while Claude's start on a New Tab page.
 - Claude works normally in the minimized window. Tested: opening pages, screenshots, clicking, typing, scrolling, new tabs and links.
 - To watch Claude work, click the extension's orange square in the Chrome toolbar. Click it again to minimize the window.
 
@@ -59,6 +60,7 @@ Side effects:
 - Chrome will say **"Managed by your organization"** in its menu and settings.
 - While the profile is installed, the Claude extension cannot be removed or turned off from `chrome://extensions`.
 - The Claude extension should keep your sign-in, but it may ask you to sign in or reconnect once.
+- The policy covers every Chrome on the Mac, including throwaway profiles that scripts or browser test suites start with `--user-data-dir`. Each fresh profile installs the Claude extension within a second or so and opens its claude.ai sign-in tab. If a script or test counts tabs, launch Chrome with `--disable-extensions`.
 
 To undo, remove the profile under **System Settings → General → Device Management**.
 
